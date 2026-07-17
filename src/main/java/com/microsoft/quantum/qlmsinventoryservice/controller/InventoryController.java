@@ -9,7 +9,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/inventory")
-@CrossOrigin(origins = "*")
 public class InventoryController {
 
     @Autowired
@@ -21,23 +20,17 @@ public class InventoryController {
     }
 
     @GetMapping("/equipment/{id}")
-    public ResponseEntity<QuantumEquipment> getById(@PathVariable Long id) {
+    public ResponseEntity<QuantumEquipment> getById(
+            @PathVariable Long id) {
         return inventoryService.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/equipment")
-    public QuantumEquipment addEquipment(@RequestBody QuantumEquipment equipment) {
-        return inventoryService.save(equipment);
-    }
-
-    @PutMapping("/equipment/{id}")
-    public QuantumEquipment updateEquipment(
-            @PathVariable Long id,
+    public QuantumEquipment addEquipment(
             @RequestBody QuantumEquipment equipment) {
-        equipment.setId(id);
-        return inventoryService.save(equipment);
+        return inventoryService.addEquipment(equipment);
     }
 
     @PutMapping("/equipment/{id}/status")
@@ -48,13 +41,15 @@ public class InventoryController {
     }
 
     @DeleteMapping("/equipment/{id}")
-    public ResponseEntity<Void> deleteEquipment(@PathVariable Long id) {
-        inventoryService.deleteById(id);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<?> deleteEquipment(
+            @PathVariable Long id) {
+        inventoryService.deleteEquipment(id);
+        return ResponseEntity.ok("Deleted successfully!");
     }
 
     @GetMapping("/equipment/status/{status}")
-    public List<QuantumEquipment> getByStatus(@PathVariable String status) {
+    public List<QuantumEquipment> getByStatus(
+            @PathVariable String status) {
         return inventoryService.getByStatus(status);
     }
 }
